@@ -1,0 +1,13 @@
+id	choice	option used	alternatives	place in the paper	effect seen
+C1	vacancy posting cost kappa	0.1068 (Table 1; the stated rule kappa*v = 0.01*Y gives it)	0.0918 (text)	Table 1 p. 25; text p. 15	diagnostic 0.0918: automation q1 0.0043 instead of 0.0046
+C2	timing of automation in the vacancy law	A22, automation rate of period t	eq. 3, period t-1	Appendix B p. 42; eq. 3 p. 6	not run
+C3	steady-state automation probability	from A28, A29 as written	text formula with an extra beta	p. 15	planted: the beta formula is not a steady state (Dynare stops)
+C4	natural rate U* in the Taylor rule	flexible-price copy of the model, same shocks	steady-state U	eq. 37 p. 13; Appendix B	diagnostic: with steady-state U the third-order solution leaves its valid region (simulated unemployment 1.78), not informative
+C5	Taylor rule exponents	(U/U*)^(-phi_u/4) inside [ ]^(1-rho_r)	1-rho_f (the text prints 1-rho_f, Appendix B 1-rho_r)	eq. 37	none
+C6	steady-state inflation; A33 index	pi = 1; Lambda_{t+1}	not printed	eq. 37, A33	none expected
+C7	exogenous processes	as eqs. 2, 12, 13, 19, 39; G_bar = 0.2 Y	none	pp. 6-13, Table 1	none
+C8	uncertainty process	log volatility as printed (eq. 51), sigma_sigma = 0.01, shock +1 s.d.	volatility in levels (not printed)	eq. 51 p. 19	diagnostic after the miss: levels give automation q1 0.444, unemployment 0.425 and 0.583
+C9	solution and simulation	Dynare 6.5 order 3, pruned simulation (dated addition: the unpruned simulation diverges)	unpruned	p. 14; Leduc and Liu 2015 fn. 9	unpruned: non-finite by period 30
+C10	impulse response procedure	2,096 periods, drop 2,000, mean of last 96 as start, 20-period runs with and without the shock; default seed	other seeds	Leduc and Liu 2015 fn. 9	20 other seeds: automation q1 0.0045 to 0.0058
+C11	model without automation	q^a, A, J^a, x* held at steady state in both blocks	only q^a and A held	p. 20	not run
+C12	units	percent deviation of levels, 100*(with/without - 1)	log deviation	figure axis "Percent deviations"	differences below 0.3 percent of the response

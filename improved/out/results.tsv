@@ -1,0 +1,20 @@
+check	ours	paper	result	note
+figure 2 read from the PDF vectors equals the frozen target	0.4913	0.4913	passed	
+MAIN automation probability, quarter 1, percent deviation (Figure 2; band alone)	0.00463378	0.4913	failed	band 0.4716 to 0.5110
+RUNNER-UP unemployment peak, benchmark (text p. 20)	0.00361519	0.48	failed	band False, rounding False
+RUNNER-UP unemployment peak, no automation (text p. 20)	0.00506617	0.72	failed	band False, rounding False
+steady state mu (Table 1)	0.660597	0.6606	passed	band True, rounding True
+steady state chi (Table 1)	0.912894	0.9137	failed	band True, rounding False
+steady state kappa (Table 1 (rule kappa*v = 0.01*Y, text page 15))	0.106826	0.1068	passed	band True, rounding True
+steady state AY (text page 18)	0.335365	0.34	passed	band True, rounding True
+steady state solves the static model (bench), max residual	2.22e-16	below 1e-8	passed	
+steady state solves the static model (noauto), max residual	2.22e-16	below 1e-8	passed	
+shock wiring: log volatility, quarter 1 (and quarter 2 / quarter 1 = rho_sigma)	-0.217808	-0.2186 (ratio 0.95)	passed	ratio ours 0.9502
+shape: correlation with Figure 2, panel Unemployment (scale-free; not a match)	0.999752	above 0.95	passed	ratio printed/ours at quarter 1 134
+shape: correlation with Figure 2, panel Inflation (scale-free; not a match)	0.999998	above 0.95	passed	ratio printed/ours at quarter 1 96
+shape: correlation with Figure 2, panel Interest rate (scale-free; not a match)	0.999996	above 0.95	passed	ratio printed/ours at quarter 1 96
+shape: correlation with Figure 2, panel Vacancies (scale-free; not a match)	0.999994	above 0.95	passed	ratio printed/ours at quarter 1 81
+shape: correlation with Figure 2, panel Automation probability (scale-free; not a match)	0.999914	above 0.95	passed	ratio printed/ours at quarter 1 106
+shape: correlation with Figure 2, panel Labor productivity (scale-free; not a match)	0.993119	above 0.95	passed	ratio printed/ours at quarter 1 121
+shape: correlation with Figure 2, panel Real wages (scale-free; not a match)	0.999996	above 0.95	passed	ratio printed/ours at quarter 1 98
+shape: correlation with Figure 2, panel Aggregate output (scale-free; not a match)	0.99993	above 0.95	passed	ratio printed/ours at quarter 1 79

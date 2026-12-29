@@ -1,0 +1,3 @@
+file	public address	date	sha256	note
+wp2020-19.pdf	https://www.frbsf.org/wp-content/uploads/wp2020-19.pdf	2026-12-25 (census copy, reused)	d07a5ecf4436e0acf752aeb17f9edc21e133d27f594a28a5c1e0788d124788b8	the paper; used for the figure reading in test/ and for the printed values typed in code/params.m
+dynare-6.5.tar.xz	https://www.dynare.org/release/source/dynare-6.5.tar.xz	2026-12-29	56a6f934f5d2ded57206d2f109975324b39586394f4e8ce23b3c72aadcd5cd4a	software (16,906,072 bytes, size read from the server before the download); kept in solver/src, not in inputs/

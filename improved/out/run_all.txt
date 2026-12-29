@@ -1,0 +1,45 @@
+OVERALL: at least one main or steady-state check failed
+PASSED  figure 2 read from the PDF vectors equals the frozen target: ours 0.4913, paper 0.4913
+FAILED  MAIN automation probability, quarter 1, percent deviation (Figure 2; band alone): ours 0.0046, paper 0.4913  band 0.4716 to 0.5110
+outside the 4 percent band of the score's eye reading 0.5 (report only)
+automation probability, quarters 1 to 8 (ours): 0.0046, -0.0005, 0.0004, 0.0008, 0.0008, 0.0009, 0.0009, 0.0009
+automation probability, quarters 1 to 8 (Figure 2, vectors): 0.4913, -0.0517, 0.0456, 0.0784, 0.0872, 0.0932, 0.0961, 0.0965
+FAILED  RUNNER-UP unemployment peak, benchmark (text p. 20): ours 0.0036, paper 0.48  band False, rounding False
+FAILED  RUNNER-UP unemployment peak, no automation (text p. 20): ours 0.0051, paper 0.72  band False, rounding False
+side (report only, not a match): share of the rise muted by automation: ours 0.286, paper about 1/3 (0.333)
+side (report only): inflation trough, annualized: benchmark ours -0.0072 paper -0.17; no automation ours -0.0122 paper -0.29
+PASSED  steady state mu (Table 1): ours 0.6606, paper 0.6606  band True, rounding True
+FAILED  steady state chi (Table 1): ours 0.9129, paper 0.9137  band True, rounding False
+PASSED  steady state kappa (Table 1 (rule kappa*v = 0.01*Y, text page 15)): ours 0.1068, paper 0.1068  band True, rounding True
+PASSED  steady state AY (text page 18): ours 0.3354, paper 0.34  band True, rounding True
+PASSED  steady state solves the static model (bench), max residual: ours 0.0000, paper below 1e-8
+PASSED  steady state solves the static model (noauto), max residual: ours 0.0000, paper below 1e-8
+PASSED  shock wiring: log volatility, quarter 1 (and quarter 2 / quarter 1 = rho_sigma): ours -0.2178, paper -0.2186 (ratio 0.95)  ratio ours 0.9502
+PASSED  shape: correlation with Figure 2, panel Unemployment (scale-free; not a match): ours 0.9998, paper above 0.95  ratio printed/ours at quarter 1 134
+PASSED  shape: correlation with Figure 2, panel Inflation (scale-free; not a match): ours 1.0000, paper above 0.95  ratio printed/ours at quarter 1 96
+PASSED  shape: correlation with Figure 2, panel Interest rate (scale-free; not a match): ours 1.0000, paper above 0.95  ratio printed/ours at quarter 1 96
+PASSED  shape: correlation with Figure 2, panel Vacancies (scale-free; not a match): ours 1.0000, paper above 0.95  ratio printed/ours at quarter 1 81
+PASSED  shape: correlation with Figure 2, panel Automation probability (scale-free; not a match): ours 0.9999, paper above 0.95  ratio printed/ours at quarter 1 106
+PASSED  shape: correlation with Figure 2, panel Labor productivity (scale-free; not a match): ours 0.9931, paper above 0.95  ratio printed/ours at quarter 1 121
+PASSED  shape: correlation with Figure 2, panel Real wages (scale-free; not a match): ours 1.0000, paper above 0.95  ratio printed/ours at quarter 1 98
+PASSED  shape: correlation with Figure 2, panel Aggregate output (scale-free; not a match): ours 0.9999, paper above 0.95  ratio printed/ours at quarter 1 79
+Planted errors (each must fail; 'caught' means the check failed as it should):
+caught  T1 kappa = 0.0918 gives kappa*v/Y = 0.00859, not 0.01
+caught  T2 text formula with beta: Dynare run exit 1 (the steady state does not solve the static model)
+caught  T3 order 1: response -3.33e-14 (zero, so 'differs from 0' fails)
+caught  T4 shock of -1 standard deviation: response -0.0046 fails the sign test (positive, as in Figure 2)
+Diagnostics (report only):
+  kappa = 0.0918: automation q1 0.0043, unemployment peak 0.0034
+  U* = steady-state U (this simulation leaves the region where the solution is valid; the numbers are not informative): automation q1 0.0000, unemployment peak 0.0000, no-automation unemployment peak 0.0000
+  unpruned simulation: automation q1 nan, unemployment peak nan, no-automation unemployment peak nan
+  AFTER THE MISS: eq. 51 with the volatility in levels: automation q1 0.4444, unemployment peak 0.4254, no-automation unemployment peak 0.5833
+  20 other seeds: automation q1 mean 0.0050, min 0.0045, max 0.0058
+variant main: exit 0 (log octave_main.log)
+variant order1: exit 0 (log octave_order1.log)
+variant negshock: exit 0 (log octave_negshock.log)
+variant betaqa: exit 1 (log octave_betaqa.log)
+variant kappa0918: exit 0 (log octave_kappa0918.log)
+variant natss: exit 0 (log octave_natss.log)
+variant nopruning: exit 0 (log octave_nopruning.log)
+variant seeds: exit 0 (log octave_seeds.log)
+variant siglevel: exit 0 (log octave_siglevel.log)

@@ -1,0 +1,11 @@
+__pycache__/
+*.pdf
+*.zip
+*.tar.xz
+improved/inputs/*.pdf
+improved/solver/src/
+improved/solver/build-mex/
+improved/solver/build-prepro/
+improved/out/work_*/
+improved/out/octave_*.log
+.DS_Store

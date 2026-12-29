@@ -1,0 +1,14 @@
+name	value	place
+automation_q1	0.4913	Figure 2, panel Automation probability, quarter 1, read from the PDF vector drawing (eye reading about 0.5)
+automation_path	0.4913, -0.0517, 0.0456, 0.0784, 0.0872, 0.0932, 0.0961, 0.0965	Figure 2, same panel, quarters 1 to 8, PDF vectors
+unemp_bench	0.48	text page 20 (Figure 3, benchmark)
+unemp_noauto	0.72	text page 20 (Figure 3, no automation)
+infl_bench	-0.17	text page 20
+infl_noauto	-0.29	text page 20
+mu	0.6606	Table 1
+chi	0.9137	Table 1
+kappa	0.1068	Table 1 (rule kappa*v = 0.01*Y, text page 15)
+AY	0.34	text page 18
+sigma_sigma	0.01	page 19, eq. 51 (typed by the second check)
+sigma_l_bar	0.0103	page 19, eq. 50
+rho_sigma	0.95	page 19, eq. 51

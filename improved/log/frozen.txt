@@ -1,0 +1,98 @@
+FROZEN NOTE, study 3114, "Can Pandemic-Induced Job Uncertainty Stimulate Automation?" (Leduc and Liu, FRBSF Working Paper 2020-19, May 2020)
+Written before any run of the model. Clock (from `date`, pasted as printed) at the start of writing: Tue Dec 29 10:58:29 PST 2026
+
+ROUTE
+The study's own model (Section II, Appendix B), solved at third order with Dynare 6.5 (free, built from source for GNU Octave 10.3 in this
+working folder), run on the printed parameters: Table 1 (calibration), Table 2 (posterior means), the shock sizes of Section IV (eq. 50, 51).
+Level on a match: 6 (the study's own model on its printed parameters). The authors' Dynare code is not published.
+
+MAIN NUMBER (target read off a figure)
+Figure 2 (page 28 of the paper, PDF page 29), panel "Automation probability": the response of the automation probability q^a in the first
+quarter after a one-standard-deviation job uncertainty shock, in percent deviation. The figure is a vector drawing; the value was read from
+the PDF's own line coordinates (test/figure/extract_curves.py, mapped through the axis tick marks 0, 0.2, 0.4): 0.4913 percent at quarter 1.
+The score's reading by eye: "about 0.5 percent". The same curve, read the same way: quarter 2 -0.0517, quarter 3 0.0456, quarters 4 to 20
+between 0.06 and 0.10.
+Match rule: "Band alone" (the project lead's ruling of 29 December 2026 for a target read off a figure): within 4 percent of 0.4913
+(0.4716 to 0.5110) and the same sign (positive). No rounding test. I will also say whether it lies within 4 percent of the eye value 0.5.
+
+RUNNER-UP (printed in digits, page 20): automation mutes the rise of unemployment relative to its ergodic mean "from 0.72 percent to 0.48
+percent" (Figure 3: benchmark 0.48, model without automation 0.72). Full rule: within 4 percent, same sign, and rounds to the printed two
+digits (0.48 and 0.72). Measured as the peak of the unemployment response over the 20 quarters (in Figure 3 both peaks are at quarter 1;
+vector reading 0.4849 and 0.7259). Side numbers (same page): inflation decline from -0.29 to -0.17 percent (annualized, peak trough); reported
+only, not part of the level.
+
+INTERMEDIATE CHECKS (printed values of the steady state, computed by the code; no tuning):
+ mu (matching efficiency) 0.6606 (Table 1); kappa from the stated rule kappa*v = 0.01*Y gives Table 1's 0.1068; chi (disutility of work)
+ 0.9137 (Table 1); A/Y = 0.34 (text, page 18). Each: within 4 percent and rounds to the printed digits.
+
+INPUTS (no data; the paper only)
+ - The paper: database copy 2.pdf, sha256 d07a5ecf4436e0acf752aeb17f9edc21e133d27f594a28a5c1e0788d124788b8,
+   https://www.frbsf.org/wp-content/uploads/wp2020-19.pdf (DOI 10.24148/wp2020-19).
+ - The impulse response procedure: Leduc and Liu, "Uncertainty Shocks are Aggregate Demand Shocks", FRBSF WP 2012-10 revised May 2015,
+   footnote 9 (the paper's footnote 11 points to Leduc and Liu 2016 for the solution method).
+ - Dynare 6.5 source, https://www.dynare.org/release/source/dynare-6.5.tar.xz, sha256 56a6f934f5d2ded57206d2f109975324b39586394f4e8ce23b3c72aadcd5cd4a.
+Parameter values typed from the paper go in one settings file (code/params.m) with table and page for each.
+
+PARAMETERS
+ Table 1: beta 0.99, phi 0.25, alpha 0.50, delta_bar 0.10, rho_o 0.03, kappa 0.1068 (see choice C1), b 0.50, eta_v = eta_a = 1, kappa_a 0.98,
+ Z = zeta_l = zeta_a = 1 (means), epsilon 11, phi_pi 1.5, phi_u 0.5, G/Y 0.2. mu and chi are computed (targets U = 0.059, q^v = 0.71) and
+ checked against Table 1's 0.6606 and 0.9137.
+ Table 2 posterior means: e_bar 2.1425, x_bar 1.1534, gamma_c 0.1106, Omega_p 26.8645, gamma_p 0.1789, rho_z 0.9725, rho_theta 0.9161,
+ rho_delta 0.9296, rho_a 0.9284, rho_g 0.9815, rho_r 0.8606, sigma_z 0.0103, sigma_theta 0.0018, sigma_delta 0.0453, sigma_a 0.0304,
+ sigma_g 0.0329, sigma_r 0.0023.
+ Section IV (page 19): rho_l 0.9725, sigma_l_bar 0.0103, rho_sigma 0.95, sigma_sigma 0.01.
+
+CHOICES THE PAPER LEAVES OPEN (each frozen before any run; others only as diagnostics after the result)
+ C1 Vacancy posting cost: 0.1068 (Table 1), not 0.0918 (text, page 15). Reason: the text states the rule kappa*v = 0.01*Y; Y and v in the
+    steady state do not depend on kappa, and the rule gives 0.1068 (worked by hand before this note: v = 0.13254, Y = 1.4158). 0.0918 is a
+    diagnostic only.
+ C2 Law of motion of vacancies: Appendix B eq. A22 (automation rate of period t), not eq. 3 of the text (period t-1). Reason: Appendix B is
+    written "in the same order as in the dynare code" and A22 is consistent with A23 and eq. 11 (newly automated jobs q^a_t(1-q^v_{t-1})v_{t-1}).
+ C3 Steady-state automation probability: from the equilibrium conditions as written (A28, A29: J^v = e_bar*eta), which gives
+    q^a = J^a / (x_bar + e_bar (1-q^v) v). The text's formula on page 15 carries an extra beta in front of e_bar; it is not a steady state
+    of A22 to A29 and is left out (it would move q^a by about 0.05 percent).
+ C4 Natural rate U*_t in the Taylor rule (eq. 37 and Appendix B eq. 21): the unemployment rate of a flexible-price copy of the model
+    (Omega_p = 0 so p^m = (epsilon-1)/epsilon, no price adjustment cost in its resource constraint), hit by the same shocks, solved jointly.
+    Reason: eq. 37 defines U*_t this way, with a time subscript, in the text and in Appendix B. The flexible-price copy has no nominal block
+    (its real interest rate follows from its own Euler equation and enters nothing else). Diagnostic after the result: U*_t = steady-state U.
+ C5 Taylor rule exponents as printed: (U_t/U*_t)^(-phi_u/4) inside [ ]^(1-rho_r) (eq. 37 prints 1-rho_f in the text and 1-rho_r in
+    Appendix B; rho_r is the only smoothing parameter). Monetary shock exp(eps_r), eps_r ~ N(0, sigma_r^2).
+ C6 Steady-state inflation pi = 1 (gross, quarterly; not printed; the data are demeaned), R = pi/beta. A33's "Lambda_{t+i}" read as Lambda_{t+1}.
+ C7 Government spending: G_bar = 0.2*Y (Table 1), AR(1) in logs (eq. 39). Discount factor shock theta_t AR(1) in logs with mean 0 (eq. 19).
+    Separation rate delta_t AR(1) in logs around 0.10 (eq. 2). Automation-specific shock zeta_a and neutral technology Z as eqs. 12, 13.
+ C8 The uncertainty process as printed (eq. 51): ln sigma_l,t = (1-rho_sigma) ln sigma_l_bar + rho_sigma ln sigma_l,t-1 + sigma_sigma eps_sigma,t,
+    and eq. 50: ln zeta_l,t = rho_l ln zeta_l,t-1 + sigma_l,t eps_l,t (the volatility of the same period scales the innovation). The shock is a
+    second-moment shock: one standard deviation of eps_sigma, so ln sigma_l rises by 0.01 on impact.
+ C9 Solution: Dynare 6.5 stoch_simul order=3, no pruning (Dynare's default; the procedure cited is that of Fernandez-Villaverde et al. 2011).
+    Diagnostic after the result: pruning.
+ C10 Impulse responses (Leduc and Liu 2015, footnote 9): simulate 2,096 periods from the deterministic steady state with all eight shocks
+    (the six estimated ones and both job-productivity shocks, eqs. 50 and 51) drawn as standard normals; drop the first 2,000; the mean of
+    each variable over the remaining 96 periods is the starting point ("ergodic mean"); from it run two 20-period simulations with no further
+    shocks, one with eps_sigma = 1 in the first period; response = 100*(x_with/x_without - 1) for each variable (inflation and interest rate
+    annualized as 4 times the percent deviation of the gross quarterly rate; not used for the level). Quarter 1 = the first of the 20 periods
+    (the figure plots it at 1). Random draws: Dynare's default seed (set_dynare_seed('default')). Diagnostic after the result: 20 other seeds.
+ C11 Model without automation (Figure 3): q^a, A, J^a and x* held at their steady-state values (A23, A24, A27, A28 replaced by constants), in
+    both the sticky-price block and its flexible-price copy; everything else unchanged; same procedure with its own ergodic mean.
+ C12 All variables in levels in the Dynare file; percent deviations computed from levels.
+
+TESTS THAT MUST FAIL (planted errors, run before the result is looked at for the level)
+ T1 kappa = 0.0918 must fail the check kappa*v = 0.01*Y.
+ T2 A steady-state file with the beta of the text formula (C3) must fail "the steady state solves the dynamic equations" (residuals > 1e-8).
+ T3 An order-1 solution must give a zero response of q^a to the uncertainty shock (a second-moment shock has no effect at first order); the
+    check "order 3 response differs from 0" must fail for it.
+ T4 A wrong sign of the uncertainty shock (eps_sigma = -1) must fail the sign test of the main number.
+Solver check (done before this note, on Dynare's example1.mod): the k-order MEX built here agrees with Dynare's own MATLAB-coded order-2
+solver (max difference of ghxx 1.2e-14).
+
+WHAT I HAD ALREADY SEEN: the paper's figures and text (targets above), hand computations of mu, v, Y, A/Y (about 0.335) and kappa (0.1068).
+No output of the model.
+Clock (from `date`) when this note was finished: Tue Dec 29 10:59:06 PST 2026
+
+ADDED Tue Dec 29 11:03:44 PST 2026 (dated addition; nothing above is changed)
+C9 could not be run as frozen. The unpruned third-order simulation of the 2,096-period burn-in diverges (first non-finite value in
+period 30 with the default seed; out/debug/dbg.log); the first-order simulation and the pruned third-order simulation stay finite.
+The impulse responses therefore use the pruned third-order simulation (Dynare's pruning option), the only form of C9 that runs.
+The unpruned form stays in the run as a diagnostic that fails. No impulse response of the model had been seen when this was written
+(the only output so far was NaN).
+Also seen before this addition: the steady-state checks. chi = 0.9129 against Table 1's 0.9137 (inside 4 percent, does not round to
+the printed digits); mu, kappa from its rule, and A/Y pass.
