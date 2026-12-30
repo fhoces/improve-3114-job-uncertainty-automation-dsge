@@ -5,8 +5,8 @@
 | Study | Can Pandemic-Induced Job Uncertainty Stimulate Automation? |
 | Authors | Sylvain Leduc and Zheng Liu, 2020 |
 | Version used | Federal Reserve Bank of San Francisco Working Paper 2020-19, May 2020, https://doi.org/10.24148/wp2020-19 |
-| Census score before | 3 of 7: method described in detail (all equations, parameter values, data series and solution method stated); no code or data published |
-| Census score after | 5 of 7: the study's model, written from the paper, runs on its printed parameters and the main number misses; mark "our code of the model; the authors' code is not published" |
+| Census score before | 2 of 6: method described in detail (all equations, parameter values, data series and solution method stated); no code or data published |
+| Census score after | 4 of 6: the study's model, written from the paper, runs on its printed parameters and the main number misses; mark "our code of the model; the authors' code is not published" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 11.02 dollars at API list prices: 7.04 for the searches, the code and its checks and 3.98 for the second check and this repository |
