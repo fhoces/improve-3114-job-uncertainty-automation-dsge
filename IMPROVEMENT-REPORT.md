@@ -47,3 +47,7 @@ It writes `out/checks.txt`, `out/results.tsv` and the impulse responses as CSV f
 
 ## 9. Files
 `improved/code/` (the model, parameters, steady state, impulse responses, runner), `improved/test/` (targets, the reading of Figure 2 from the PDF's vectors, the checks), `improved/solver/build_korder.sh` (builds Dynare 6.5 for Octave), `improved/out/` (results of the run, with the diagnostics), `improved/log/frozen.txt` (choices frozen before the first run, with one dated addition; `frozen.sha256` is the hash of the note before that addition), `improved/inputs/SOURCES.tsv` (where the paper and Dynare come from).
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change.
